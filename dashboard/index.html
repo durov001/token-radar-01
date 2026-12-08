@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TICKERLESS — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-l">
+    <div class="brand">TICKERLESS <span>· launch radar</span></div>
+    <div class="tag">Protocols that record no token yet, priced from the ones that trade.</div>
+  </div>
+  <nav class="mast-r">
+    <a href="#/">Board</a>
+    <a href="#/farm">Farming economics</a>
+    <a href="#/audit">Data quality &amp; audit</a>
+  </nav>
+</header>
+<div id="mockbar"></div>
+<main id="app">
+  <p class="loading">Loading the radar… If this line stays, data.js did not load.</p>
+  <noscript><p class="loading">This radar needs JavaScript: every number is computed in the page from data.js.</p></noscript>
+</main>
+<footer class="foot">
+  <p>No airdrop is promised and no reward is guaranteed. “Records no token” means the snapshot
+  lists no token identifier for the protocol — it is not a claim that a token will ever exist.
+  Implied values are model estimates from a single snapshot, not prices and not advice.</p>
+  <p class="foot-src" id="footsrc"></p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
