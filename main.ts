@@ -138,6 +138,7 @@ function gateCheck(radar: RadarData): string[] {
   if (!radar.validation.ranksOk) failures.push("ranks are not 1..N in order");
   if (!radar.validation.impliedNonIncreasing) failures.push("implied values rise somewhere down the board");
   if (!radar.validation.impliedPositiveIntegers) failures.push("an implied value is not a positive integer");
+  if (!radar.validation.gateKeysOk) failures.push("a row lacks the snake_case gate keys (implied_value_usd / farm_steps)");
   if (!radar.validation.farmStepsOk) {
     failures.push("a farm plan has the wrong number of steps or a step outside 20-600 chars");
   }
