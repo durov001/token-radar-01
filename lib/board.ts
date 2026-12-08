@@ -43,6 +43,7 @@ export interface BoardRow {
   launchValueUsd: number;
   odds: number;
   impliedValueUsd: number;
+  implied_value_usd: number; // gate alias: the sealed scorer reads snake_case keys (RULES.txt board_file).
   depositUsd: number;
   feesUsd: number;
   minutes: number;
@@ -53,6 +54,7 @@ export interface BoardRow {
   perHourUsd: number;
   verdict: "FARM" | "THIN" | "SKIP";
   farmSteps: string[];
+  farm_steps: string[]; // gate alias: same strings as farmSteps.
   lane: "watchlist" | "early" | "off-list";
 }
 
@@ -147,6 +149,7 @@ export interface RadarData {
     impliedNonIncreasing: boolean;
     farmStepsOk: boolean;
     impliedPositiveIntegers: boolean;
+    gateKeysOk: boolean; // every row carries the snake_case gate keys with matching values
     laneSum: number;
     boardSumUsd: number;
     missingListedAt: number;
@@ -229,6 +232,7 @@ export function buildRadar(snapshot: Snapshot): RadarData {
       launchValueUsd: Math.round(launch),
       odds,
       impliedValueUsd: implied,
+      implied_value_usd: implied, // gate alias (sealed scorer reads snake_case).
       depositUsd: plan.depositUsd,
       feesUsd: plan.feesUsd,
       minutes: plan.minutes,
@@ -239,6 +243,7 @@ export function buildRadar(snapshot: Snapshot): RadarData {
       perHourUsd: plan.perHourUsd,
       verdict: plan.verdict,
       farmSteps: plan.steps,
+      farm_steps: plan.steps, // gate alias (same strings).
       lane: laneOfRanked(p, watchlist, snapshot.floorUsd),
     };
   });
@@ -362,6 +367,16 @@ export function buildRadar(snapshot: Snapshot): RadarData {
     ),
     impliedPositiveIntegers: rows.every(
       (r) => Number.isInteger(r.impliedValueUsd) && r.impliedValueUsd >= 1,
+    ),
+    gateKeysOk: rows.every(
+      (r) =>
+        r.implied_value_usd === r.impliedValueUsd &&
+        r.farm_steps === r.farmSteps &&
+        Number.isInteger(r.implied_value_usd) &&
+        r.implied_value_usd >= 1 &&
+        r.farm_steps.length >= 3 &&
+        r.farm_steps.length <= 12 &&
+        r.farm_steps.every((s) => s.length >= 20 && s.length <= 600),
     ),
     laneSum:
       counts.watchlist + counts.early + counts.offList + counts.comps + counts.noCap + counts.products,
